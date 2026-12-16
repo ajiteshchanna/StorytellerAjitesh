@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+
+# build output
+/.next/
+/out/
+/build/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# environment and secrets
+.env*
+!.env.example
+*.pem
+
+# Vercel
+.vercel
+
+# logs
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/settings.local.json
