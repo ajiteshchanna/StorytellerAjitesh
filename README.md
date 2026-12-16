@@ -3,7 +3,7 @@
 *A storyteller in frames and words.*
 
 The source of "The Living Manuscript", a portfolio site presented as a story written in ink.
-Phase 1 preparation is done; pages are still placeholders. See
+Phase 1 (assets and stationery calibration) is done; pages are still placeholders. See
 [PROJECT_PLAN.md](PROJECT_PLAN.md) for the roadmap.
 
 ## Requirements
@@ -61,6 +61,12 @@ through `src/content/index.ts`.
 - For long-form writing, see `src/content/writings/README.md`.
 
 A writing without a `body` (or a poem's `stanzas`) is listed by title and has no page.
+
+## Stationery images
+
+`node scripts/process-stationery.mjs` rebuilds `public/assets/stationery` from
+`design/stationery-originals`. In development, <http://localhost:3000/calibration> shows the
+assets with their anchor points.
 
 ## Project documents
 

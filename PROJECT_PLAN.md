@@ -71,22 +71,41 @@ Project setup, routes, design tokens, fonts, content models, asset folders, docu
 Accepted when: every route loads or returns a deliberate "not found", and lint, type check
 and build pass.
 
-### Phase 1 preparation (complete)
+### Phase 1: Asset preparation and stationery calibration (complete)
 
-Asset audit and copy, manifest, stationery specification and configuration, shared paper,
-grid, ink and shadow styles.
+Asset audit, manifest, shared paper, grid, ink and shadow styles, processing of the four
+stationery images, measured geometry in `src/config/stationery.ts` and a development-only
+preview at `/calibration`.
 
-### Phase 1: Editorial design and static home page (waiting for stationery assets)
+Calibration notes for later phases:
 
-Type scale, paper grain, header and footer, mobile navigation, and the home page as a still
-composition with room reserved for ink.
+- The pen and cap share one scale. The cap rim is 1.32 times as wide as the pen's cap-seat
+  ring, chunkier than a typical real cap, so that the cap still covers the nib.
+- To show the pen capped, draw pen, cap, then the barrel again (see `cap.openingDepth`).
+- The 40 degree writing angle is provisional until ink is drawn under the nib.
+- Remove `src/app/calibration` once the pen is in use.
 
-Needs: the four stationery images.
+### Phase 2: Fountain pen animation engine
+
+An isolated, development-only prototype at `/manuscript-lab`: the calibrated pen, cap and
+bottle, stroke-based handwriting from custom vector paths for "Hi, I'm Ajitesh" and "A
+storyteller", pen lifts, ink dipping, dynamic shadows and scroll-driven writing in both
+directions. No final home page, inner pages, navigation, ink colours or filmstrip.
+
+Accepted when: the nib stays within 2 CSS px of the end of the ink during strokes; there
+are no jumps or stray lines; it works at 360, 390, 768, 1280 and 1440 px; it plays near
+60 fps on a capable desktop; text is available without animation; and the route does not
+exist for visitors in production.
+
+### Phase 3: Editorial design and static home page
+
+Type scale, header and footer, mobile navigation, and the home page as a still composition
+with room reserved for ink.
 
 Accepted when: the home page reads well with JavaScript disabled, contains only approved
 copy, and scores at least 90 for performance and accessibility in Lighthouse on mobile.
 
-### Phase 2: Content and inner pages
+### Phase 4: Content and inner pages
 
 About, Films, Writings, Creative Lab, Journey and Contact, plus film and writing detail
 pages. MDX typography. Metadata, social images, sitemap. The one-page portfolio.
@@ -96,17 +115,7 @@ Needs: the writing texts and links, poetry, film descriptions and credits.
 Accepted when: every published entry has a working page, missing optional fields leave no
 empty gaps, and video players load only after the visitor asks.
 
-### Phase 3: Stationery and ink engine
-
-Photorealistic pen with a calibrated nib position, handwritten stroke paths, variable stroke
-thickness, ink bleed and paper texture.
-
-Prototype with custom vector handwriting paths.
-
-Accepted when: the nib stays within 2 px of the leading edge of the ink at every tested
-size, and the finished writing is present as real text for screen readers.
-
-### Phase 4: Writing that follows the reader
+### Phase 5: Writing that follows the reader
 
 Scroll-synchronised writing and reverse writing, continuous SVG ink trails between
 sections, drawn illustrations and heading underlines, and a skippable introduction.
@@ -115,14 +124,14 @@ Accepted when: scrolling is never hijacked, the introduction can be skipped by k
 is not replayed on every visit, trails survive resizing and font loading, and reduced
 motion shows finished ink with no movement.
 
-### Phase 5: Ink to filmstrip
+### Phase 6: Ink to filmstrip
 
 The signature transition from a handwritten trail into a cinematic filmstrip.
 
 Accepted when: it plays forwards and backwards with scroll, holds about 60 fps on a
 mid-range phone, and has a still composition for reduced motion.
 
-### Phase 6: Visitor interactions
+### Phase 7: Visitor interactions
 
 Ink bottle with colour switching, doodling canvas and the AC wax seal.
 
@@ -130,7 +139,7 @@ Accepted when: each works with touch, mouse and keyboard where it makes sense, i
 keep text readable, doodles stay on the visitor's device, and drawing never blocks page
 scrolling by accident.
 
-### Phase 7: Quality and performance
+### Phase 8: Quality and performance
 
 Cross-browser and real-device testing, screen reader pass, asset compression, animation
 budget on desktop, tablet and mobile.
@@ -138,7 +147,7 @@ budget on desktop, tablet and mobile.
 Accepted when: Core Web Vitals are in the "good" range in lab testing and no serious
 accessibility issues remain.
 
-### Phase 8: Launch
+### Phase 9: Launch
 
 Final content and licence check, then deployment to Vercel after explicit approval.
 
@@ -147,22 +156,22 @@ Final content and licence check, then deployment to Vercel after explicit approv
 | Risk | Effect | Response |
 | ---- | ------ | -------- |
 | A font file holds letter outlines, not pen strokes | Text cannot simply be "written" | Draw centreline paths for the chosen words, ideally traced from real handwriting; animate only those |
-| SVG strokes have one width | Thickness cannot vary along a stroke | Filled letter shapes revealed through an animated mask; prototype early in Phase 3 |
+| SVG strokes have one width | Thickness cannot vary along a stroke | Filled letter shapes revealed through an animated mask; prototype early in Phase 2 |
 | Nib drifts from the ink across screen sizes | Breaks the illusion | Keep pen and paths in one SVG coordinate system; store the nib offset as data |
 | Long trails depend on page layout | Misaligned after resize or content changes | Build per section, recalculate on layout change, refresh ScrollTrigger |
 | GSAP with App Router navigation | Duplicate or orphaned animations | Use `useGSAP` for scoped cleanup; keep animation in small client components |
 | Large SVG, canvas and photographs on phones | Dropped frames, slow loading | Lazy-load, simplify on small screens, pause off screen, set size budgets |
 | Introduction delays the content | Poor first impression and LCP | Render content first; make the introduction an overlay that can be skipped |
-| Supplied stationery differs from the specification | Nib and cap misalign | Acceptance checks on delivery; geometry kept in one configuration file |
+| Stationery art is regenerated | Measured anchors become wrong | Re-run `scripts/process-stationery.mjs`, re-measure, check `/calibration` |
 | Manrope has no italic | Browsers slant it artificially | Use Instrument Serif italic for emphasis where it matters |
 | Large source files (20 MB PDF, 5.5 MB still) | Bandwidth use and repository weight | Serve images through `next/image`; label the PDF size; consider a lighter export |
-| Vercel Hobby is non-commercial | A site soliciting paid work may not qualify | Confirm the site's purpose before Phase 8 |
+| Vercel Hobby is non-commercial | A site soliciting paid work may not qualify | Confirm the site's purpose before Phase 9 |
 | Hobby bandwidth limits | Self-hosted video would exhaust them | Embed video from YouTube or Vimeo |
 | Lucide no longer ships brand logos | No ready-made social icons | Use text links or locally stored official marks |
 
 ## Outstanding items
 
-1. Stationery images.
+1. Confirmation of where the later phases sit after the Phase 2 change.
 2. Text or links for the listed writings; any poetry.
 3. Film descriptions, years and credits, if they are to appear.
 4. Creative philosophy text beyond the portfolio introduction, if wanted.

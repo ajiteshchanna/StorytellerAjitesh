@@ -3,6 +3,11 @@
 Four images, supplied by Ajitesh, placed in `public/assets/stationery/` with these exact
 names. Their geometry is recorded in `src/config/stationery.ts`.
 
+**Status:** delivered and calibrated. The measured values are in
+`src/config/stationery.ts` and take precedence over the targets below. Differences: the
+bottle mouth is 410 wide (target 360), and the cap is proportionally wider than a typical
+one. The optional ink mask was not supplied.
+
 ## Rules for all four
 
 | Requirement | Value |
@@ -60,7 +65,7 @@ barrel leans up and to the right. Upright source art keeps the nib position exac
 | Contents | Clear glass, ink blue near `#1B2560`, filled to about two thirds; any label blank |
 | Max size | 1.5 MB |
 
-Optional, and needed only for ink colour switching in Phase 6: `bottle-ink-mask.png`, the
+Optional, and needed only for ink colour switching in Phase 7: `bottle-ink-mask.png`, the
 same canvas, solid white where ink is visible and transparent elsewhere.
 
 ## seal.png: the AC wax seal

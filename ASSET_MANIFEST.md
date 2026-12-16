@@ -26,9 +26,21 @@ transcribed from `content.json` into `src/content`.
 | `caveat-latin-wght-normal.woff2` | Caveat | OFL |
 | `manrope-latin-wght-normal.woff2` | `@fontsource-variable/manrope` 5.3.2 (npm) | OFL |
 
-## Awaiting supply
+## Stationery
 
-`pen.png`, `cap.png`, `bottle.png`, `seal.png`: see `STATIONERY_SPEC.md`.
+Custom-generated and supplied by Ajitesh. Published files are built from the untouched
+originals by `scripts/process-stationery.mjs`: alpha cleanup, uniform scaling, placement on
+the specified canvas and 256-colour PNG compression. The artwork is not otherwise edited.
+
+| File in `public/assets/stationery` | Original | Final | Scale | Purpose |
+| ---------------------------------- | -------- | ----- | ----- | ------- |
+| `pen.png` | 819 × 1920, 538 KB | 400 × 2400, 200 KB | 1.273 (enlarged) | Writing pen |
+| `cap.png` | 1159 × 1358, 801 KB | 400 × 1200, 133 KB | 0.751 | Pen cap |
+| `bottle.png` | 1254 × 1254, 1.9 MB | 1200 × 1200, 460 KB | 0.958 | Ink bottle |
+| `seal.png` | 1254 × 1254, 2.1 MB | 1200 × 1200, 694 KB | 0.978 | AC wax seal |
+
+Originals are kept in `design/stationery-originals/`, outside `public/`, so they are not
+served by the site.
 
 ## Available in the source folder, not copied
 
