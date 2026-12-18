@@ -98,7 +98,7 @@ are no jumps or stray lines; it works at 360, 390, 768, 1280 and 1440 px; it pla
 60 fps on a capable desktop; text is available without animation; and the route does not
 exist for visitors in production.
 
-### Phase 3, 3.1 and 3.2: Homepage (technically complete; awaiting final visual approval)
+### Phase 3, 3.1 and 3.2: Homepage (complete; visually approved for desktop; implementation frozen)
 
 The full homepage at `/` with seven chapters, the hero using the Phase 2 engine, a continuous ink thread, a hand-drawn filmstrip and a wax-seal ending. Phase 3.1 art direction (sticky header, film-stock chapter II, print portrait, richer chapters III to VI, a resting pen) is done. Results in [PHASE_3_REPORT.md](PHASE_3_REPORT.md) (Lighthouse then: desktop 91, mobile 59).
 
