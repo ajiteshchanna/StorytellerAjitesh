@@ -85,12 +85,13 @@ Calibration notes for later phases:
 - The 40 degree writing angle is provisional until ink is drawn under the nib.
 - Remove `src/app/calibration` once the pen is in use.
 
-### Phase 2: Fountain pen animation engine
+### Phase 2: Fountain pen animation engine (complete, awaiting approval)
 
 An isolated, development-only prototype at `/manuscript-lab`: the calibrated pen, cap and
 bottle, stroke-based handwriting from custom vector paths for "Hi, I'm Ajitesh" and "A
 storyteller", pen lifts, ink dipping, dynamic shadows and scroll-driven writing in both
-directions. No final home page, inner pages, navigation, ink colours or filmstrip.
+directions. Results in [PHASE_2_REPORT.md](PHASE_2_REPORT.md). A refinement pass (smaller pen, hierarchy,
+soft shadow, varied width and speed, a 6 to 8 second introduction pace) is done. Ink bleed is not. No final home page, inner pages, navigation, ink colours or filmstrip.
 
 Accepted when: the nib stays within 2 CSS px of the end of the ink during strokes; there
 are no jumps or stray lines; it works at 360, 390, 768, 1280 and 1440 px; it plays near
@@ -171,7 +172,7 @@ Final content and licence check, then deployment to Vercel after explicit approv
 
 ## Outstanding items
 
-1. Confirmation of where the later phases sit after the Phase 2 change.
+1. (Resolved) Phase 2 is the pen prototype and the static home page is Phase 3.
 2. Text or links for the listed writings; any poetry.
 3. Film descriptions, years and credits, if they are to appear.
 4. Creative philosophy text beyond the portfolio introduction, if wanted.

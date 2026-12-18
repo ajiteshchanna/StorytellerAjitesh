@@ -3,7 +3,8 @@
 *A storyteller in frames and words.*
 
 The source of "The Living Manuscript", a portfolio site presented as a story written in ink.
-Phase 1 (assets and stationery calibration) is done; pages are still placeholders. See
+Phase 2 (the pen animation prototype, at `/manuscript-lab` in development) is built; public
+pages are still placeholders. See
 [PROJECT_PLAN.md](PROJECT_PLAN.md) for the roadmap.
 
 ## Requirements
@@ -44,7 +45,7 @@ src/
   content/              All site content, as typed data
   config/               Stationery geometry
   types/                Content models
-  lib/                  Fonts and navigation
+  lib/                  Fonts, navigation and the handwriting engine
   assets/fonts/         Local fonts and their licences
 public/assets/          Images and other public files
 ```
@@ -70,6 +71,7 @@ assets with their anchor points.
 
 ## Project documents
 
+- [PHASE_2_REPORT.md](PHASE_2_REPORT.md): pen animation results and limitations
 - [PROJECT_PLAN.md](PROJECT_PLAN.md): roadmap, decisions, risks
 - [ASSET_MANIFEST.md](ASSET_MANIFEST.md): where every asset came from
 - [STATIONERY_SPEC.md](STATIONERY_SPEC.md): requirements for the pen, cap, bottle and seal

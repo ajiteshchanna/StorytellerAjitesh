@@ -1,0 +1,254 @@
+{
+  "viewports": {
+    "360": {
+      "writingSamples": 474,
+      "maxErrorPx": 0.031,
+      "maxStepPx": 17.11,
+      "maxStepPxAt4x": 4.28,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 5.9,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.66,
+      "speedRatioWithinStrokeMax": 49.81
+    },
+    "390": {
+      "writingSamples": 474,
+      "maxErrorPx": 0.019,
+      "maxStepPx": 18.6,
+      "maxStepPxAt4x": 4.65,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 5.9,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.66,
+      "speedRatioWithinStrokeMax": 49.85
+    },
+    "768": {
+      "writingSamples": 540,
+      "maxErrorPx": 0.014,
+      "maxStepPx": 34.76,
+      "maxStepPxAt4x": 8.7,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 7.75,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.65,
+      "speedRatioWithinStrokeMax": 132.49
+    },
+    "1280": {
+      "writingSamples": 540,
+      "maxErrorPx": 0.028,
+      "maxStepPx": 43.05,
+      "maxStepPxAt4x": 10.77,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 7.75,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.65,
+      "speedRatioWithinStrokeMax": 132.59
+    },
+    "1440": {
+      "writingSamples": 540,
+      "maxErrorPx": 0.017,
+      "maxStepPx": 57.47,
+      "maxStepPxAt4x": 14.38,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 7.75,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.65,
+      "speedRatioWithinStrokeMax": 132.56
+    }
+  },
+  "prototypePace": {
+    "360": {
+      "writingSamples": 395,
+      "maxErrorPx": 0.031,
+      "maxStepPx": 14.4,
+      "maxStepPxAt4x": 3.6,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 19.08,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.74,
+      "speedRatioWithinStrokeMax": 67.16
+    },
+    "390": {
+      "writingSamples": 395,
+      "maxErrorPx": 0.019,
+      "maxStepPx": 15.66,
+      "maxStepPxAt4x": 3.92,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 19.08,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.74,
+      "speedRatioWithinStrokeMax": 67.11
+    },
+    "768": {
+      "writingSamples": 473,
+      "maxErrorPx": 0.014,
+      "maxStepPx": 29.78,
+      "maxStepPxAt4x": 7.45,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 25.55,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.75,
+      "speedRatioWithinStrokeMax": 18.09
+    },
+    "1280": {
+      "writingSamples": 473,
+      "maxErrorPx": 0.028,
+      "maxStepPx": 36.89,
+      "maxStepPxAt4x": 9.23,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 25.55,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.75,
+      "speedRatioWithinStrokeMax": 18.09
+    },
+    "1440": {
+      "writingSamples": 473,
+      "maxErrorPx": 0.017,
+      "maxStepPx": 49.25,
+      "maxStepPxAt4x": 12.32,
+      "strayInkSamples": 0,
+      "inkShrankGoingForward": 0,
+      "orderDependentFrames": 0,
+      "horizontalOverflowPx": 0,
+      "durationSeconds": 25.55,
+      "strokeWidthSpreadMax": 1.22,
+      "strokeWidthSpreadMedian": 1,
+      "speedRatioWithinStrokeMedian": 1.75,
+      "speedRatioWithinStrokeMax": 18.09
+    }
+  },
+  "scroll": {
+    "progressGoingDown": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "progressGoingUp": [
+      0.5,
+      0.25
+    ],
+    "sameFrameBothWays": true,
+    "inkAt75_50_25": [
+      4393,
+      2203,
+      523
+    ],
+    "detachedWhenOff": true
+  },
+  "resize": [
+    {
+      "width": 900,
+      "progress": 0.33,
+      "errorPx": 0.011
+    },
+    {
+      "width": 390,
+      "progress": 0.33,
+      "errorPx": null
+    },
+    {
+      "width": 1440,
+      "progress": 0.33,
+      "errorPx": 0.011
+    },
+    {
+      "width": 1280,
+      "progress": 0.33,
+      "errorPx": 0.024
+    }
+  ],
+  "playback": {
+    "framesChecked": 388,
+    "maxErrorPx": 0.028,
+    "maxReverseErrorPx": 0.028
+  },
+  "reducedMotion": {
+    "detected": true,
+    "playDisabled": true,
+    "unmoved": true,
+    "allInkShown": true,
+    "textForScreenReaders": 1
+  },
+  "withoutJavaScript": {
+    "textVisible": true
+  },
+  "consoleErrors": [],
+  "performance": [
+    {
+      "viewport": "1440x900",
+      "cpuThrottle": 1,
+      "frames": 1235,
+      "averageFps": 159.2,
+      "medianFrameMs": 5.6,
+      "p95FrameMs": 11.2,
+      "p99FrameMs": 16.7,
+      "worstFrameMs": 16.9,
+      "framesOver25ms": 0,
+      "scriptMsPerFrame": 0.26,
+      "mainThreadMsPerFrame": 1.18
+    },
+    {
+      "viewport": "1280x720",
+      "cpuThrottle": 1,
+      "frames": 1320,
+      "averageFps": 170.2,
+      "medianFrameMs": 5.6,
+      "p95FrameMs": 11,
+      "p99FrameMs": 11.2,
+      "worstFrameMs": 16.7,
+      "framesOver25ms": 0,
+      "scriptMsPerFrame": 0.27,
+      "mainThreadMsPerFrame": 1.13
+    },
+    {
+      "viewport": "390x844",
+      "cpuThrottle": 4,
+      "frames": 994,
+      "averageFps": 168.5,
+      "medianFrameMs": 5.6,
+      "p95FrameMs": 11.1,
+      "p99FrameMs": 11.2,
+      "worstFrameMs": 39.1,
+      "framesOver25ms": 1,
+      "scriptMsPerFrame": 1.13,
+      "mainThreadMsPerFrame": 4.5
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}
