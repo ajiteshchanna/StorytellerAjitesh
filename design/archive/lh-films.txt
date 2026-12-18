@@ -1,0 +1,14 @@
+mobile 1 {"perf":83,"a11y":100,"bp":100,"seo":100,"fcp":905,"lcp":4659,"tbt":23,"cls":0.0182,"si":905,"bytes":984}
+mobile 2 {"perf":84,"a11y":100,"bp":100,"seo":100,"fcp":905,"lcp":4509,"tbt":22,"cls":0.0188,"si":905,"bytes":984}
+mobile 3 {"perf":84,"a11y":100,"bp":100,"seo":100,"fcp":905,"lcp":4509,"tbt":23,"cls":0.0188,"si":905,"bytes":984}
+mobile 4 {"perf":85,"a11y":100,"bp":100,"seo":100,"fcp":905,"lcp":4436,"tbt":22,"cls":0.0188,"si":905,"bytes":984}
+mobile 5 {"perf":84,"a11y":100,"bp":100,"seo":100,"fcp":907,"lcp":4585,"tbt":25,"cls":0.0182,"si":907,"bytes":984}
+mobile MEDIAN {"perf":84,"a11y":100,"bp":100,"seo":100,"fcp":905,"lcp":4509,"tbt":23,"cls":0.0188,"si":905,"bytes":984}
+desktop 1 {"perf":99,"a11y":100,"bp":100,"seo":100,"fcp":246,"lcp":856,"tbt":0,"cls":0.0439,"si":369,"bytes":985}
+desktop 2 {"perf":99,"a11y":100,"bp":100,"seo":100,"fcp":246,"lcp":856,"tbt":0,"cls":0.0439,"si":353,"bytes":985}
+desktop 3 {"perf":99,"a11y":100,"bp":100,"seo":100,"fcp":245,"lcp":855,"tbt":0,"cls":0.0439,"si":367,"bytes":985}
+desktop 4 {"perf":99,"a11y":100,"bp":100,"seo":100,"fcp":245,"lcp":854,"tbt":0,"cls":0.0439,"si":351,"bytes":985}
+desktop 5 {"perf":99,"a11y":100,"bp":100,"seo":100,"fcp":245,"lcp":855,"tbt":0,"cls":0.0439,"si":376,"bytes":985}
+desktop MEDIAN {"perf":99,"a11y":100,"bp":100,"seo":100,"fcp":245,"lcp":855,"tbt":0,"cls":0.0439,"si":367,"bytes":985}
+(node:40704) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)

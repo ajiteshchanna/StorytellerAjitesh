@@ -1,0 +1,730 @@
+/*
+ * The Cinematic Archive (Phase 4, refined in 4.1). Everything is scoped to the /films routes:
+ * the layout that imports this file renders `.archive`, the `arc-` class names are unique to it,
+ * and the few rules that restyle the shared header and footer are gated on `body:has(.archive)`,
+ * so the homepage and every other route are untouched. There is no script and no animation library.
+ */
+.archive {
+  --arc-leather: #1c0f0a;
+  --arc-text: #2e1c10; /* on parchment: about 9:1 */
+  --arc-text-soft: #5a4128; /* on parchment: about 5.8:1 */
+  --arc-brass: #d3ae67; /* on leather: about 8:1 */
+  --arc-brass-deep: #a67f3d;
+  --arc-burgundy: #6e1f2b; /* on parchment: about 8:1 */
+  --arc-burgundy-hi: #8c2b3b;
+  --arc-parch: #e8d6a8;
+  --arc-cream: #f3e8cc; /* on leather: about 13:1 */
+  --arc-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --arc-edge: 3.5rem; /* depth of a torn edge */
+  position: relative;
+  overflow-x: clip;
+  color: var(--arc-cream);
+}
+
+/* ---------- The environment: header and footer take on the archive on these routes only ---------- */
+body:has(.archive) {
+  background:
+    linear-gradient(to bottom, transparent 60%, #1c0f0a 100%) top center / 100% 62vw no-repeat,
+    linear-gradient(rgb(20 10 6 / 0.45), rgb(20 10 6 / 0.45)) top center / 100% 62vw no-repeat,
+    #1c0f0a url("/assets/cinematic/leather.webp") top center / 100% auto no-repeat;
+}
+body:has(.archive) > header {
+  border-bottom-color: rgb(211 174 103 / 0.25);
+}
+body:has(.archive) > header[data-scrolled="true"] {
+  background-color: rgb(24 12 8 / 0.94);
+  border-bottom-color: rgb(211 174 103 / 0.45);
+}
+body:has(.archive) > header a[href],
+body:has(.archive) > header summary {
+  color: #e6d6ae; /* on leather: about 11:1 */
+}
+body:has(.archive) > header a[href]:hover {
+  color: #fff4d6;
+}
+body:has(.archive) > header a[aria-current="page"] {
+  color: #f6dfa4;
+  text-decoration-color: var(--arc-burgundy-hi);
+  text-decoration-thickness: 2px;
+}
+body:has(.archive) > header a[href="/"]:first-child,
+body:has(.archive) > header .page-container > a {
+  color: #f6e9c6;
+}
+body:has(.archive) > header nav[aria-label="Primary"] {
+  background-color: #1c0f0a;
+}
+body:has(.archive) > header [aria-hidden="true"].bg-ink\/70 {
+  background-color: var(--arc-brass);
+}
+body:has(.archive) > header a:focus-visible,
+body:has(.archive) > header summary:focus-visible {
+  outline-color: #d3ae67;
+}
+body:has(.archive) > header nav a[href] {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+}
+body:has(.archive) > footer {
+  color: #b9a47a; /* on leather: about 7:1 */
+  background: #130a06;
+  max-width: none;
+  padding-top: 2rem;
+}
+
+/* ---------- Layout and type ---------- */
+.archive .arc-wide {
+  width: 100%;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+.archive .arc-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.02;
+}
+.archive .arc-hand {
+  font-family: var(--font-hand);
+  line-height: 1.1;
+}
+.archive .arc-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.archive .arc-prop {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 12px 12px rgb(10 5 2 / 0.5));
+}
+
+/* ---------- Torn paper: a sheet whose edges are ragged, with its shadow on the layer beneath ---------- */
+.archive .arc-sheetwrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 9px rgb(8 3 1 / 0.65));
+}
+.archive .arc-torn {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgb(110 70 25 / 0.3) 100%),
+    var(--arc-parch) url("/assets/cinematic/parchment.webp") center / cover;
+  --tw: max(100%, 1100px);
+  /* ragged top and bottom, solid between */
+  -webkit-mask:
+    url("/assets/cinematic/edges/tear-top-1.svg") top center / var(--tw) var(--arc-edge) repeat-x,
+    url("/assets/cinematic/edges/tear-bottom-2.svg") bottom center / var(--tw) var(--arc-edge) repeat-x,
+    linear-gradient(#000 0 0) 0 calc(var(--arc-edge) - 2px) / 100% calc(100% - 2 * var(--arc-edge) + 4px) no-repeat;
+  mask:
+    url("/assets/cinematic/edges/tear-top-1.svg") top center / var(--tw) var(--arc-edge) repeat-x,
+    url("/assets/cinematic/edges/tear-bottom-2.svg") bottom center / var(--tw) var(--arc-edge) repeat-x,
+    linear-gradient(#000 0 0) 0 calc(var(--arc-edge) - 2px) / 100% calc(100% - 2 * var(--arc-edge) + 4px) no-repeat;
+}
+/* Which tears each band uses (the files differ, so no two edges match). */
+.archive .arc-torn.tear-a {
+  -webkit-mask-image: url("/assets/cinematic/edges/tear-top-1.svg"), url("/assets/cinematic/edges/tear-bottom-2.svg"), linear-gradient(#000 0 0);
+  mask-image: url("/assets/cinematic/edges/tear-top-1.svg"), url("/assets/cinematic/edges/tear-bottom-2.svg"), linear-gradient(#000 0 0);
+}
+.archive .arc-torn.tear-b {
+  -webkit-mask-image: url("/assets/cinematic/edges/tear-top-3.svg"), url("/assets/cinematic/edges/tear-bottom-1.svg"), linear-gradient(#000 0 0);
+  mask-image: url("/assets/cinematic/edges/tear-top-3.svg"), url("/assets/cinematic/edges/tear-bottom-1.svg"), linear-gradient(#000 0 0);
+}
+.archive .arc-torn.tear-c {
+  -webkit-mask-image: url("/assets/cinematic/edges/tear-top-2.svg"), url("/assets/cinematic/edges/tear-bottom-3.svg"), linear-gradient(#000 0 0);
+  mask-image: url("/assets/cinematic/edges/tear-top-2.svg"), url("/assets/cinematic/edges/tear-bottom-3.svg"), linear-gradient(#000 0 0);
+}
+
+/* ---------- Opening: a long sheet of parchment laid across the leather ---------- */
+.archive .arc-opening {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--arc-edge) + 1.5rem) 0 calc(var(--arc-edge) + 3.5rem);
+  color: var(--arc-text);
+}
+.archive .arc-opening-grid {
+  padding-inline: clamp(1.25rem, 6vw, 7rem);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .archive .arc-opening-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+.archive .arc-title {
+  /* Instrument Serif italic: a thin, flowing, calligraphic hand that is already loaded with the page. */
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3.6rem, 10.8vw, 8.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+  color: #2a160c;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+  text-shadow: 0 1px 0 rgb(120 70 30 / 0.15);
+}
+.archive .arc-title span {
+  display: block;
+}
+.archive .arc-title span:nth-child(2) {
+  margin-left: 0.35em;
+  color: var(--arc-burgundy);
+}
+.archive .arc-note {
+  color: var(--arc-burgundy);
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  transform: rotate(-1.5deg);
+}
+.archive .arc-scribble {
+  display: block;
+  width: min(22rem, 78%);
+  height: 1.1rem;
+  margin: 0.9rem 0 0 0.2em;
+  overflow: visible;
+}
+.archive .arc-scribble path {
+  fill: none;
+  stroke: var(--arc-burgundy);
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.archive .arc-hero .arc-scribble path {
+  stroke: var(--arc-brass);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .archive .arc-scribble path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: arc-draw 1.2s cubic-bezier(0.45, 0, 0.55, 1) 0.4s forwards;
+  }
+}
+@keyframes arc-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* the desk: props arranged in a box that scales with the page */
+.archive .arc-desk {
+  position: relative;
+  width: 100%;
+  max-width: 40rem;
+  aspect-ratio: 5 / 4;
+  justify-self: center;
+}
+.archive .arc-desk .arc-prop {
+  height: auto;
+}
+
+/* ---------- Screening room: darker leather, a little burgundy light ---------- */
+.archive .arc-room {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--arc-edge));
+  padding: calc(var(--arc-edge) + 5rem) 0 6rem;
+  color: var(--arc-cream);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(110 31 43 / 0.3), transparent 55%),
+    radial-gradient(ellipse at 50% 45%, transparent 30%, rgb(8 3 1 / 0.7) 100%),
+    linear-gradient(rgb(22 11 7 / 0.55), rgb(22 11 7 / 0.55)),
+    var(--arc-leather) url("/assets/cinematic/leather.webp") center / cover;
+}
+.archive .arc-room-title {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  color: var(--arc-cream);
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.55);
+}
+.archive .arc-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--arc-brass), transparent);
+}
+
+/* ---------- Cards: aged prints, each its own scrap of paper ---------- */
+.archive .arc-grid {
+  display: grid;
+  gap: 4rem 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .archive .arc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .archive .arc-grid > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 1.25rem);
+  }
+}
+@media (min-width: 1024px) {
+  /* three, then two centred: six tracks, each card spans two */
+  .archive .arc-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5rem 2.5rem;
+  }
+  .archive .arc-grid > li {
+    grid-column: span 2;
+  }
+  .archive .arc-grid > li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .archive .arc-grid > li:nth-child(5),
+  .archive .arc-grid > li:last-child:nth-child(odd) {
+    grid-column: 4 / span 2;
+    width: auto;
+    justify-self: stretch;
+  }
+  /* a hand-set stagger, so the rows are not a ruled grid */
+  .archive .arc-grid > li:nth-child(2) {
+    margin-top: 2rem;
+  }
+  .archive .arc-grid > li:nth-child(3) {
+    margin-top: 0.5rem;
+  }
+  .archive .arc-grid > li:nth-child(5) {
+    margin-top: 1.5rem;
+  }
+}
+
+.archive .arc-card {
+  position: relative;
+  height: 100%;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+  filter: drop-shadow(0 16px 16px rgb(5 2 1 / 0.6));
+}
+.archive .arc-card:hover,
+.archive .arc-card:focus-within {
+  transform: translateY(-7px) rotate(calc(var(--tilt, 0deg) * 0.25));
+}
+/* the sheet underneath, turned a little, so each print sits on a second piece of paper */
+.archive .arc-under {
+  position: absolute;
+  inset: 0.5rem -0.55rem -0.55rem 0.4rem;
+  transform: rotate(var(--under, 1.6deg));
+  background: #cdb283 url("/assets/cinematic/parchment.webp") var(--bgpos, 20% 70%) / cover;
+  box-shadow: inset 0 0 30px rgb(80 45 12 / 0.5);
+}
+.archive .arc-print {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 2.9rem 1.3rem 1.3rem;
+  color: var(--arc-text);
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(110 70 25 / 0.35) 100%),
+    var(--arc-parch) url("/assets/cinematic/parchment.webp") var(--bgpos, 50% 50%) / cover;
+}
+/* Three different ragged outlines, shared by the print and its sheet underneath. */
+.archive [data-edge="0"] .arc-print,
+.archive [data-edge="0"] .arc-under {
+  -webkit-mask: url("/assets/cinematic/edges/card-1.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/cinematic/edges/card-1.svg") 0 0 / 100% 100% no-repeat;
+}
+.archive [data-edge="1"] .arc-print,
+.archive [data-edge="1"] .arc-under {
+  -webkit-mask: url("/assets/cinematic/edges/card-2.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/cinematic/edges/card-2.svg") 0 0 / 100% 100% no-repeat;
+}
+.archive [data-edge="2"] .arc-print,
+.archive [data-edge="2"] .arc-under {
+  -webkit-mask: url("/assets/cinematic/edges/card-3.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/cinematic/edges/card-3.svg") 0 0 / 100% 100% no-repeat;
+}
+.archive .arc-clip {
+  position: absolute;
+  top: -1.7rem;
+  left: 50%;
+  z-index: 3;
+  width: 4.4rem;
+  height: auto;
+  translate: -50% 0;
+  filter: drop-shadow(0 7px 5px rgb(0 0 0 / 0.55));
+  pointer-events: none;
+}
+.archive .arc-num {
+  position: absolute;
+  top: 0.95rem;
+  left: 1.9rem;
+  z-index: 2;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #521019;
+  transform: rotate(-5deg);
+}
+/* The whole picture is shown: it is never cropped or stretched, only matted. */
+.archive .arc-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #170c07;
+  box-shadow: 0 0 0 1px rgb(58 35 20 / 0.7), 0 0 0 5px rgb(243 232 204 / 0.5), 0 0 0 6px rgb(58 35 20 / 0.35);
+}
+.archive .arc-photo img {
+  object-fit: contain;
+  filter: sepia(0.35) saturate(0.88) contrast(1.03) brightness(0.97);
+  transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.archive .arc-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 34px rgb(40 20 6 / 0.5);
+  pointer-events: none;
+}
+.archive .arc-card:hover .arc-photo img,
+.archive .arc-card:focus-within .arc-photo img {
+  filter: sepia(0.08) saturate(0.98) contrast(1.03);
+  transform: scale(1.02);
+}
+/* A portrait poster stands whole beside the title and actions: no mat, no crop, no empty black. */
+.archive .arc-print[data-portrait] {
+  display: grid;
+  grid-template-columns: minmax(0, 52%) minmax(0, 1fr);
+  column-gap: 1.2rem;
+  align-content: start;
+}
+.archive .arc-print[data-portrait] .arc-photo {
+  align-self: start;
+}
+.archive .arc-print[data-portrait] .arc-card-title {
+  margin-top: 0;
+  font-size: clamp(1.7rem, 2.1vw, 2.05rem);
+}
+.archive .arc-print[data-portrait] .arc-actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+.archive .arc-print[data-portrait] .arc-btn {
+  padding-inline: 1rem;
+  letter-spacing: 0.05em;
+}
+.archive .arc-body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.archive .arc-card-title {
+  margin-top: 1.25rem;
+  font-size: clamp(1.9rem, 2.4vw, 2.3rem);
+  color: var(--arc-text);
+}
+.archive .arc-card-note {
+  margin-top: 0.1rem;
+  font-size: 1.45rem;
+  color: var(--arc-burgundy);
+}
+.archive .arc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+}
+
+/* ---------- Buttons and links ---------- */
+.archive .arc-btn {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+/* Deep burgundy, like a stamped leather label: grain over a lit gradient, a pressed brass line. */
+.archive .arc-btn-burgundy {
+  color: #f7ecd0; /* on burgundy: about 10:1 */
+  background:
+    var(--arc-grain) 0 0 / 120px 120px,
+    linear-gradient(180deg, #8a2a39 0%, #5f1823 55%, #4a121b 100%);
+  background-blend-mode: soft-light, normal;
+  border: 1px solid rgb(211 174 103 / 0.55);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgb(255 200 190 / 0.22), inset 0 0 0 3px rgb(0 0 0 / 0.1), 0 3px 0 #2a0a10, 0 6px 10px rgb(0 0 0 / 0.45);
+}
+.archive .arc-btn-burgundy:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 0 rgb(255 200 190 / 0.25), inset 0 0 0 3px rgb(0 0 0 / 0.1), 0 5px 0 #2a0a10, 0 10px 14px rgb(0 0 0 / 0.5);
+}
+.archive .arc-btn-burgundy:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgb(255 200 190 / 0.2), 0 1px 0 #2a0a10;
+}
+/* A handwritten link with a pen-drawn underline. */
+.archive .arc-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.1rem;
+  font-family: var(--font-hand);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--arc-burgundy);
+  text-decoration: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C 20 1, 38 8, 58 4 S 88 2, 99 5' fill='none' stroke='%236e1f2b' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 calc(100% - 0.55rem) / 100% 0.5rem no-repeat;
+  transition: background-size 0.3s ease, transform 0.3s ease;
+}
+.archive .arc-link:hover {
+  background-size: 100% 0.7rem;
+  transform: translateX(2px);
+}
+.archive .arc-link-light {
+  color: var(--arc-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C 20 1, 38 8, 58 4 S 88 2, 99 5' fill='none' stroke='%23d3ae67' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.archive a:focus-visible {
+  outline: 2px solid var(--arc-burgundy);
+  outline-offset: 4px;
+}
+.archive .arc-room a:focus-visible,
+.archive .arc-hero a:focus-visible {
+  outline-color: var(--arc-brass);
+}
+
+/* ---------- Film page: hero ---------- */
+.archive .arc-hero {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 2.5rem 0 calc(var(--arc-edge) + 5rem);
+  color: var(--arc-cream);
+  background:
+    radial-gradient(ellipse at 78% 45%, rgb(140 60 40 / 0.28), transparent 55%),
+    radial-gradient(ellipse at 40% 50%, transparent 25%, rgb(8 3 1 / 0.72) 100%),
+    linear-gradient(rgb(22 11 7 / 0.45), rgb(22 11 7 / 0.45)),
+    var(--arc-leather) url("/assets/cinematic/leather.webp") center / cover;
+}
+/* The film's own artwork, warmed, softened and dissolved into the leather: atmosphere, not a second copy to read. */
+.archive .arc-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.62;
+  -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 62%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 25%, #000 65%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 8%, #000 62%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 25%, #000 65%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.archive .arc-backdrop img {
+  object-fit: cover;
+  object-position: 70% 40%;
+  filter: sepia(0.85) saturate(0.9) contrast(1.05) blur(3px);
+  transform: scale(1.06);
+}
+.archive .arc-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+}
+@media (min-width: 1024px) {
+  .archive .arc-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 34rem;
+  }
+}
+.archive .arc-hero-title {
+  font-size: clamp(3.2rem, 8.2vw, 7.2rem);
+  line-height: 0.95;
+  color: #fbf0d3;
+  text-shadow: 0 3px 24px rgb(0 0 0 / 0.7), 0 1px 2px rgb(0 0 0 / 0.5);
+  overflow-wrap: anywhere;
+}
+.archive .arc-frame {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 2.2rem 1.1rem 1.1rem;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(110 70 25 / 0.35) 100%),
+    var(--arc-parch) url("/assets/cinematic/parchment.webp") 30% 60% / cover;
+  transform: rotate(1.6deg);
+  -webkit-mask: url("/assets/cinematic/edges/card-2.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/cinematic/edges/card-2.svg") 0 0 / 100% 100% no-repeat;
+}
+.archive .arc-framewrap {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  filter: drop-shadow(0 26px 30px rgb(0 0 0 / 0.65)) drop-shadow(0 0 40px rgb(140 60 40 / 0.2));
+}
+.archive .arc-frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(66vh, 38rem);
+  margin-inline: auto;
+  filter: sepia(0.18) saturate(0.92);
+  box-shadow: 0 0 0 1px rgb(58 35 20 / 0.7), 0 0 30px rgb(40 20 6 / 0.35) inset;
+}
+
+/* ---------- Film page: parchment, torn from the leather ---------- */
+.archive .arc-paper {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--arc-edge));
+  padding: calc(var(--arc-edge) + 3rem) 0 calc(var(--arc-edge) + 1.5rem);
+  color: var(--arc-text);
+}
+.archive .arc-paper-body {
+  position: relative;
+  z-index: 1;
+}
+.archive .arc-paper p,
+.archive .arc-paper li,
+.archive .arc-paper dd {
+  color: var(--arc-text);
+}
+.archive .arc-paper h2 {
+  font-size: clamp(2rem, 4.4vw, 3rem);
+}
+.archive .arc-neighbours {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .archive .arc-neighbours {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+.archive .arc-neighbour {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 1.6rem 1.9rem 1.7rem;
+  color: var(--arc-text);
+  text-decoration: none;
+  filter: drop-shadow(0 10px 10px rgb(50 25 5 / 0.55)) drop-shadow(0 0 2px rgb(50 25 5 / 0.5));
+  transition: transform 0.35s ease;
+  isolation: isolate;
+}
+.archive .arc-neighbour::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: inherit;
+  -webkit-mask: url("/assets/cinematic/edges/card-1.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/cinematic/edges/card-1.svg") 0 0 / 100% 100% no-repeat;
+}
+.archive .arc-neighbour[data-side="next"]::before {
+  -webkit-mask-image: url("/assets/cinematic/edges/card-3.svg");
+  mask-image: url("/assets/cinematic/edges/card-3.svg");
+}
+.archive .arc-neighbour::before {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 50%, rgb(110 70 25 / 0.35) 100%),
+    #c9ad78 url("/assets/cinematic/parchment.webp") var(--bgpos, 70% 30%) / cover;
+}
+.archive .arc-neighbour:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+.archive .arc-neighbour-label {
+  font-size: 1.7rem;
+  color: var(--arc-burgundy);
+}
+.archive .arc-neighbour-title {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.05;
+}
+.archive .arc-seal {
+  display: block;
+  width: 7.5rem;
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 8px 8px rgb(40 15 5 / 0.5));
+  transform: rotate(-6deg);
+}
+
+@media (max-width: 767px) {
+  .archive .arc-neighbours .arc-seal-item {
+    order: -1;
+  }
+}
+@media (max-width: 639px) {
+  .archive .arc-card {
+    transform: none;
+  }
+  .archive .arc-frame {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive *,
+  .archive *::before,
+  .archive *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .archive .arc-card:hover,
+  .archive .arc-card:focus-within {
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .archive .arc-photo img,
+  .archive .arc-card:hover .arc-photo img,
+  .archive .arc-card:focus-within .arc-photo img {
+    transform: none;
+  }
+  .archive .arc-neighbour:hover {
+    transform: none;
+  }
+}
+
+/* The title's lines never re-wrap when the handwriting font arrives, so nothing below them moves. */
+@media (min-width: 1024px) {
+  .archive .arc-title span {
+    white-space: nowrap;
+  }
+  .archive .arc-opening-grid {
+    min-height: 34rem;
+  }
+}
+
+/* The portrait card keeps its natural height rather than stretching to its row, like a print of a different size. */
+.archive .arc-grid > li:has([data-portrait]) {
+  align-self: start;
+}

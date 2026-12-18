@@ -112,7 +112,11 @@ Accepted when: the home page reads well with JavaScript disabled, contains only 
 copy, and scores at least 90 for performance and accessibility in Lighthouse on mobile.
 (Status: accessibility yes; mobile performance 75 median, which is recorded as technical debt and retained as a target for Phase 8.)
 
-### Phase 4: Content and inner pages
+### Phase 4, 4.1 and 4.2: The Cinematic Archive (complete, visually approved for desktop, frozen)
+
+`/films` (From Ink to Frames, The Screening Room, three-plus-two cards) and `/films/[slug]` (cinematic hero, parchment layout, previous and next, return to archive). Styles are scoped under `.archive` and loaded only by the films layout; the homepage is untouched. Results, limitations and asset changes: [PHASE_4_REPORT.md](PHASE_4_REPORT.md). Phase 4.1 refined the visuals (immersive leather environment with a restyled header and footer on these routes only, torn-paper transitions, larger uncropped cards, burgundy buttons, rebuilt film hero with the AC wax seal). Lighthouse after 4.1: `/films` mobile 84 (median of 5), desktop 99; film page mobile 100, desktop 100; mobile performance is deferred to Phase 8. Phase 4.2 swapped the heading to Instrument Serif italic, updated the intro line, gave the portrait poster a whole-poster two-column card, strengthened the film-page backdrop and removed the dev image warnings (no hydration errors were found); after 4.2: `/films` mobile 84, desktop 99; film page mobile 92, desktop 100. **Frozen:** the archive design is preserved and not to be changed without approval. A hydration warning seen in a manual recording (`webcrx` attributes on `<html>`) was confirmed as browser-extension-induced: it does not occur in a clean extension-free browser (direct loads and client navigation across Home, Films, film pages and Writings) and is reproduced by injecting those attributes; no application code was changed and hydration warnings are not suppressed (see PHASE_4_REPORT.md). Phase 8 technical debt (below) is unchanged. The other inner pages are still placeholders.
+
+### Remaining inner pages: Content and inner pages
 
 About, Films, Writings, Creative Lab, Journey and Contact, plus film and writing detail
 pages. MDX typography. Metadata, social images, sitemap. The one-page portfolio.
@@ -189,6 +193,7 @@ Final content and licence check, then deployment to Vercel after explicit approv
 | ---- | ----- | ----------- |
 | Mobile Lighthouse performance 75 (median of 5; target 90+) | Open. Desktop is 100. Details in [PHASE_3_2_REPORT.md](PHASE_3_2_REPORT.md) | Phase 8 |
 | Mobile total blocking time 1,228 ms (median; target 200 ms or less) | Open. Largest remaining costs: first style, layout and text-shaping task; React start-up (about 206 KB JavaScript); intro frame cost on weak hardware | Phase 8 |
+| Archive `/films` mobile performance 84 (LCP 4.5 s: textures, props and five posters; film pages score 92 to 100) | Open. Details in [PHASE_4_REPORT.md](PHASE_4_REPORT.md) | Phase 8 |
 | Mobile scores were bimodal (100 in fast runs, 70 to 88 in slow ones) | Unexplained; suspected host variance. Re-measure on other machines and a real device | Phase 8 |
 
 Performance optimisation is paused until Phase 8; the Phase 3.2 implementation is retained as it is.
