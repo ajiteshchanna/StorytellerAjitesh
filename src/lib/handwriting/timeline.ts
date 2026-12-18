@@ -102,6 +102,7 @@ export function buildTimeline(
   const above = { x: mouth.x, y: mouth.y - 190 * bottleScale };
   const inside = { x: mouth.x, y: mouth.y + 135 * bottleScale };
   const DIP_ANGLE = 18;
+  const REST_HEIGHT = 7;
 
   /** A slight roll of the wrist. It depends only on position, so it cannot jump. */
   const writingAngle = (p: Point) =>
@@ -145,17 +146,18 @@ export function buildTimeline(
   let hereAngle = layout.start.angle;
 
   /** Moves through the air. `height` bows the path upwards, away from the paper. */
-  const travel = (to: Point, toAngle: number, height: number, phase: Phase = "travel") => {
+  const travel = (to: Point, toAngle: number, height: number, phase: Phase = "travel", settle = 0) => {
     const from = here;
     const fromAngle = hereAngle;
     const distance = Math.hypot(to.x - from.x, to.y - from.y);
     add(clamp(0.1 + distance / 900, 0.1, 0.9), (u) => {
       const e = ease(u);
-      const lift = height * Math.sin(Math.PI * u);
+      const bow = height * Math.sin(Math.PI * u);
+      // `settle` is the height a pen that is put down still keeps over the paper (see the end of the sequence).
       return still(
-        { x: mix(from.x, to.x, e), y: mix(from.y, to.y, e) - lift },
+        { x: mix(from.x, to.x, e), y: mix(from.y, to.y, e) - bow },
         mix(fromAngle, toAngle, e),
-        { phase, lift },
+        { phase, lift: bow + settle * e },
       );
     });
     here = to;
@@ -218,8 +220,9 @@ export function buildTimeline(
     hereAngle = writingAngle(here);
   });
 
-  travel(layout.end, layout.end.angle, 40);
-  add(0.4, () => still(layout.end, layout.end.angle));
+  // The pen is laid down on the paper, not stood on its nib: a pen lying flat is its own thickness above the surface.
+  travel(layout.end, layout.end.angle, 40, "travel", REST_HEIGHT);
+  add(0.4, () => still(layout.end, layout.end.angle, { lift: REST_HEIGHT }));
 
   function frameAt(time: number): Frame {
     const t = clamp(time, 0, total);

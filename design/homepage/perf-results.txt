@@ -1,0 +1,130 @@
+ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)
+{
+ "viewport": "1440x900",
+ "cpuThrottle": 1,
+ "lcpMs": 276,
+ "clsAtLoad": 0,
+ "clsAfterFullScroll": 0,
+ "totalBlockingMsAtLoad": 0,
+ "longTasksDuringWholeVisit": 0,
+ "transferKBAtLoad": {
+  "script": 206,
+  "image": 110,
+  "font": 140,
+  "document": 22,
+  "stylesheet": 11,
+  "other": 28
+ },
+ "transferKBAfterFullScroll": {
+  "script": 206,
+  "image": 205,
+  "font": 140,
+  "document": 22,
+  "stylesheet": 11,
+  "other": 28
+ },
+ "jsHeapMB": 7,
+ "domNodes": 1956,
+ "introduction": {
+  "frames": 1576,
+  "averageFps": 179.1,
+  "p95FrameMs": 5.7,
+  "p99FrameMs": 5.8,
+  "worstFrameMs": 33.4,
+  "framesOver25ms": 1
+ },
+ "scrolling": {
+  "frames": 1885,
+  "averageFps": 154.6,
+  "p95FrameMs": 11.1,
+  "p99FrameMs": 11.3,
+  "worstFrameMs": 66.5,
+  "framesOver25ms": 5
+ }
+}
+{
+ "viewport": "1280x720",
+ "cpuThrottle": 1,
+ "lcpMs": 128,
+ "clsAtLoad": 0,
+ "clsAfterFullScroll": 0.0001,
+ "totalBlockingMsAtLoad": 0,
+ "longTasksDuringWholeVisit": 0,
+ "transferKBAtLoad": {
+  "script": 206,
+  "image": 110,
+  "font": 140,
+  "document": 22,
+  "stylesheet": 11,
+  "other": 28
+ },
+ "transferKBAfterFullScroll": {
+  "script": 206,
+  "image": 205,
+  "font": 140,
+  "document": 22,
+  "stylesheet": 11,
+  "other": 28
+ },
+ "jsHeapMB": 7,
+ "domNodes": 1956,
+ "introduction": {
+  "frames": 1582,
+  "averageFps": 179.8,
+  "p95FrameMs": 5.7,
+  "p99FrameMs": 5.8,
+  "worstFrameMs": 16.8,
+  "framesOver25ms": 0
+ },
+ "scrolling": {
+  "frames": 2083,
+  "averageFps": 170.9,
+  "p95FrameMs": 10.9,
+  "p99FrameMs": 11.2,
+  "worstFrameMs": 16.6,
+  "framesOver25ms": 0
+ }
+}
+{
+ "viewport": "390x844",
+ "cpuThrottle": 4,
+ "lcpMs": 552,
+ "clsAtLoad": 0.0001,
+ "clsAfterFullScroll": 0.0003,
+ "totalBlockingMsAtLoad": 190,
+ "longTasksDuringWholeVisit": 4,
+ "transferKBAtLoad": {
+  "script": 206,
+  "image": 54,
+  "font": 140,
+  "document": 22,
+  "stylesheet": 11,
+  "other": 17
+ },
+ "transferKBAfterFullScroll": {
+  "script": 206,
+  "image": 165,
+  "font": 140,
+  "document": 22,
+  "stylesheet": 11,
+  "other": 25
+ },
+ "jsHeapMB": 6,
+ "domNodes": 1629,
+ "introduction": {
+  "frames": 1451,
+  "averageFps": 164.9,
+  "p95FrameMs": 11.1,
+  "p99FrameMs": 11.3,
+  "worstFrameMs": 77.8,
+  "framesOver25ms": 1
+ },
+ "scrolling": {
+  "frames": 1638,
+  "averageFps": 120.1,
+  "p95FrameMs": 16.7,
+  "p99FrameMs": 22.1,
+  "worstFrameMs": 27.8,
+  "framesOver25ms": 4
+ }
+}

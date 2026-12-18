@@ -10,6 +10,7 @@
   --wax: #782b36;
   --gold: #bfa05d; /* Decorative only: too light for text on paper. */
 
+  --film: color-mix(in oklab, var(--ink) 52%, #05060f); /* The ink, darkened: film base. */
   --grid-size: 1.5rem;
   --grid-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
   /* Generated in the browser from SVG noise, so there is no texture file to download. */
@@ -17,6 +18,9 @@
   --page-gutter: clamp(1.25rem, 5vw, 4rem);
   --page-width: 72rem;
 }
+
+/* Taller than wide: upright tablets, where the hero uses its portrait stage. */
+@custom-variant tall (@media (min-width: 640px) and (max-aspect-ratio: 1/1));
 
 /* Expose the tokens to Tailwind (bg-paper, text-ink, font-serif, ...). */
 @theme inline {
@@ -41,6 +45,8 @@
 @layer base {
   html {
     color-scheme: light;
+    /* Anchors and focus land below the sticky header. */
+    scroll-padding-top: 5.5rem;
   }
 
   body {
@@ -105,4 +111,213 @@
   stroke: var(--ink);
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* The ink drips down the scroll cue, then is drawn back up. */
+@keyframes ink-drip {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Ruled notebook lines, with a margin line in wax. */
+@utility ruled {
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgb(27 37 96 / 0.16) 0);
+  background-size: 100% 2.75rem;
+  background-position: 0 0.5rem;
+}
+
+/* The film base: the page's ink, darkened, so that the strip reads as film while staying in the palette. */
+@utility film-base {
+  background-color: var(--film);
+}
+
+/* Sprocket holes down a rail: uneven ivory rectangles in a column, scaled by --rail. */
+@utility film-holes {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='160'%3E%3Cg fill='%23f6f2e9'%3E%3Crect x='9' y='9' width='16' height='22' rx='4.5'/%3E%3Crect x='9.5' y='49' width='15.5' height='21' rx='4.5'/%3E%3Crect x='9' y='89' width='16' height='22.5' rx='4.5'/%3E%3Crect x='9' y='129' width='16' height='21.5' rx='4.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: var(--rail) auto;
+  background-repeat: repeat-y;
+}
+
+/* Squared paper, for a page of sketches. */
+@utility squared {
+  background-image:
+    linear-gradient(rgb(27 37 96 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(27 37 96 / 0.1) 1px, transparent 1px);
+  background-size: 1.4rem 1.4rem;
+}
+
+/* A sheet of paper lying on the page: warm, with a soft shadow. */
+@utility sheet {
+  background-color: #fbf8f0;
+  background-image: var(--grain-image);
+  box-shadow: var(--shadow-paper);
+}
+
+/*
+ * The chapters below the opening are not laid out or painted until they are near the screen.
+ * The size given is only a guess for the scrollbar; `auto` swaps in the real size once a
+ * chapter has been shown, and the page's script shows each one once, when idle, so that the
+ * sizes are known before they are needed (see lib/chapters.ts).
+ */
+section[data-chapter] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 50rem;
+}
+
+/*
+ * With reduced motion the hero shows the finished writing, not the start of the sequence:
+ * the stage stays hidden until the script has drawn it (a visitor who has seen the
+ * introduction gets the same, from a style added by the layout's first script).
+ */
+@media (prefers-reduced-motion: reduce) {
+  [data-stage]:not([data-ready]) {
+    visibility: hidden;
+  }
+}
+
+/*
+ * Scroll motion. Reveal, DrawSvg, InkUnderline and the wax seal are drawn by the server in
+ * their finished state; with motion allowed they start hidden and MotionObserver sets
+ * `data-in` as each comes into view. Without script nothing would ever set it, so every
+ * hidden state also has a slow failsafe that shows it after a few seconds (and the page's
+ * noscript style shows it at once). With reduced motion none of this applies: all is shown.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--y, 26px));
+    transition:
+      opacity 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) var(--d, 0s),
+      transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) var(--d, 0s);
+  }
+  [data-reveal][data-in] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal]:not([data-in]) {
+    animation: show-failsafe 0.9s ease-out 5s forwards;
+  }
+
+  [data-draw-group] [data-draw] {
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--dur, 1.2s) cubic-bezier(0.45, 0, 0.55, 1)
+      calc(var(--delay, 0s) + var(--i, 0) * var(--stagger, 0.07s));
+  }
+  [data-draw-group][data-in] [data-draw] {
+    stroke-dashoffset: 0;
+  }
+  [data-draw-group] [data-fade] {
+    opacity: 0;
+    transition: opacity 0.5s linear var(--fade-at, 1s);
+  }
+  [data-draw-group][data-in] [data-fade] {
+    opacity: 1;
+  }
+  [data-draw-group]:not([data-in]) [data-draw] {
+    animation: draw-failsafe 1.2s ease-in-out 5s forwards;
+  }
+  [data-draw-group]:not([data-in]) [data-fade] {
+    animation: show-failsafe 0.5s linear 6s forwards;
+  }
+
+  [data-underline] path {
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s cubic-bezier(0.455, 0.03, 0.515, 0.955) 0.25s;
+  }
+  [data-underline][data-in] path {
+    stroke-dashoffset: 0;
+  }
+  [data-underline]:not([data-in]) path {
+    animation: draw-failsafe 1.1s ease-in-out 5s forwards;
+  }
+
+  [data-seal-root] [data-seal] {
+    opacity: 0;
+  }
+  [data-seal-root][data-in] [data-seal] {
+    animation:
+      seal-fade 0.2s linear both,
+      seal-drop 0.45s cubic-bezier(0.55, 0.055, 0.675, 0.19) both,
+      seal-press 0.18s ease-in-out 0.45s forwards;
+  }
+  [data-seal-root][data-in] [data-ring] {
+    animation: seal-ring 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) 0.45s both;
+  }
+  [data-seal-root]:not([data-in]) [data-seal] {
+    animation: show-failsafe 0.9s ease-out 5s forwards;
+  }
+}
+
+@keyframes show-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw-failsafe {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes seal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes seal-drop {
+  from {
+    transform: translateY(-64px) scale(1.5) rotate(-16deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes seal-press {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(1.035, 0.965);
+  }
+}
+@keyframes seal-ring {
+  from {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+/* The filmstrip waits rolled up for its script (see FilmStrip); with no script it unrolls after a pause. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-film-root]:not([data-live]) [data-film] {
+    clip-path: inset(0 0 100% 0);
+    animation: film-failsafe 0.8s ease-out 10s forwards;
+  }
+}
+@keyframes film-failsafe {
+  to {
+    clip-path: inset(0 0 0% 0);
+  }
 }

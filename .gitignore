@@ -26,3 +26,6 @@ next-env.d.ts
 Thumbs.db
 desktop.ini
 .claude/settings.local.json
+
+# The untouched original of the portfolio PDF (20 MB); the optimised copy is in public/. Also kept in One_Page_Portfolio/output.
+/originals/

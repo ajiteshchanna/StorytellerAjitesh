@@ -18,6 +18,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${instrumentSerif.variable} ${caveat.variable} ${manrope.variable}`}>
       <body className="paper-surface flex min-h-dvh flex-col antialiased">
+        {/* A visitor who has already seen the introduction gets the finished writing: keep the stage
+            hidden until it is drawn, so that the pen is not seen to jump. This has to run before the
+            first paint, so it is a plain inline script (Next's own loader would come later). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("ac-intro-seen")==="1"){var s=document.createElement("style");s.textContent="[data-stage]:not([data-ready]){visibility:hidden}";document.head.appendChild(s)}}catch(e){}`,
+          }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:px-4 focus:py-2"

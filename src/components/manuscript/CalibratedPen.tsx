@@ -49,8 +49,10 @@ function Part({ part, ref, className = "", style, children }: PartProps & { part
         width={asset.width}
         height={asset.height}
         alt=""
-        unoptimized
+        quality={92}
+        sizes="(min-width: 640px) 72px, 36px"
         loading="eager"
+        fetchPriority="high" /* The hero's picture: ask for it first. */
         draggable={false}
         className="block h-full w-full max-w-none"
       />

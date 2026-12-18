@@ -1,0 +1,318 @@
+{
+  "viewports": {
+    "360": {
+      "heroDurationSeconds": 5.92,
+      "heroWritingSamples": 472,
+      "heroMaxNibErrorPx": 0.007,
+      "horizontalOverflowPx": 0,
+      "elementsOutsideViewport": [],
+      "pageHeightPx": 10400
+    },
+    "390": {
+      "heroDurationSeconds": 5.92,
+      "heroWritingSamples": 472,
+      "heroMaxNibErrorPx": 0.019,
+      "horizontalOverflowPx": 0,
+      "elementsOutsideViewport": [],
+      "pageHeightPx": 10474
+    },
+    "768": {
+      "heroDurationSeconds": 5.92,
+      "heroWritingSamples": 472,
+      "heroMaxNibErrorPx": 0.004,
+      "horizontalOverflowPx": 0,
+      "elementsOutsideViewport": [],
+      "pageHeightPx": 10172
+    },
+    "1280": {
+      "heroDurationSeconds": 7.74,
+      "heroWritingSamples": 539,
+      "heroMaxNibErrorPx": 0.019,
+      "horizontalOverflowPx": 0,
+      "elementsOutsideViewport": [],
+      "pageHeightPx": 9255
+    },
+    "1440": {
+      "heroDurationSeconds": 7.74,
+      "heroWritingSamples": 539,
+      "heroMaxNibErrorPx": 0.016,
+      "horizontalOverflowPx": 0,
+      "elementsOutsideViewport": [],
+      "pageHeightPx": 9435
+    }
+  },
+  "content": {
+    "h1": [
+      "Ajitesh Channa, The Creative Personality"
+    ],
+    "h2": [
+      "The Storyteller",
+      "From Ink to Frames",
+      "Stories in Words",
+      "My Creative Process",
+      "The Creative Lab",
+      "The Journey",
+      "Let’s create something together."
+    ],
+    "h3Count": 17,
+    "landmarks": {
+      "main": 1,
+      "nav": 2,
+      "sections": 8
+    },
+    "filmTitles": [
+      "The Man Who Believed",
+      "Kuch Kehna Tha",
+      "ALONE",
+      "Junoon: The Psycho Killer",
+      "Chai Ki Tapri"
+    ],
+    "labTitles": [
+      "Atom A",
+      "Ghosts of India",
+      "Socha Na Tha",
+      "Dracula in 27"
+    ],
+    "journeyEntries": 4,
+    "internalLinkStatuses": {
+      "/": 200,
+      "/about": 200,
+      "/films": 200,
+      "/writings": 200,
+      "/creative-lab": 200,
+      "/journey": 200,
+      "/contact": 200,
+      "/assets/portfolio/ajitesh-channa-portfolio.pdf": 200
+    },
+    "writingLinks": 0,
+    "pdf": {
+      "href": "/assets/portfolio/ajitesh-channa-portfolio.pdf",
+      "status": 200,
+      "bytes": 2598366
+    },
+    "externalLinks": 15,
+    "externalLinksMissingNoopener": [],
+    "imagesMissingAlt": [],
+    "contentImages": 15
+  },
+  "contrast": {
+    "inkOnPaper": 12.7,
+    "bodyOnPaper": 16.15,
+    "secondaryOnPaper": 5.03,
+    "waxOnPaper": 8.55,
+    "waxOnNotebookPage": 9,
+    "inkOnNotebookPage": 13.37,
+    "paperOnInkButton": 12.7,
+    "note": "Gold is decorative only and is never used for text."
+  },
+  "introduction": {
+    "wroteInkWhilePlaying": true,
+    "skipVisibleWhilePlaying": true,
+    "inkAfterSkip": 6625,
+    "replayButtonAfterSkip": true,
+    "inkWhenReturningByNavigation": 6625,
+    "skipHiddenOnReturn": true,
+    "replaysOnReturn": false,
+    "newSessionOffersSkip": true
+  },
+  "keyboard": {
+    "firstSixteenStops": [
+      "Skip to content",
+      "Ajitesh Channa",
+      "Home",
+      "About",
+      "Films",
+      "Writings",
+      "Creative Lab",
+      "Journey",
+      "Contact",
+      "Skip intro",
+      "Explore My Films→",
+      "Explore My Writings→",
+      "scrollScroll to the next chapter, ",
+      "More about me→",
+      "All the films→",
+      "Watch on Instagram↗, opens in a ne"
+    ],
+    "everyStopShowsFocus": true
+  },
+  "thread": {
+    "pathLengthPx": 13075.5,
+    "drawnAtTop": 0,
+    "drawnAtBottom": 1,
+    "offsetsGoingDown": [
+      11050.4,
+      8600.75,
+      5997.97,
+      1051.61
+    ],
+    "offsetsGoingUp": [
+      11050.4,
+      8600.75,
+      5997.97,
+      1051.61
+    ],
+    "sameBothWays": true
+  },
+  "resize": {
+    "at1280": 13062,
+    "at390": 9893,
+    "at1440": 13306,
+    "rebuilt": true,
+    "overflow": [
+      0,
+      0,
+      0
+    ]
+  },
+  "reducedMotion": {
+    "heroShowsFinishedWriting": true,
+    "noSkipButton": true,
+    "noReplayButton": true,
+    "threadComplete": true,
+    "threadVisible": true,
+    "elementsNotFullyOpaque": 0,
+    "framesStillClipped": 0,
+    "cssAnimations": 0
+  },
+  "withoutJavaScript": {
+    "missing": [],
+    "hiddenElements": 0,
+    "links": 25,
+    "skipOrReplayButtons": 0,
+    "heroWordsVisible": true
+  },
+  "consoleProblems": [],
+  "performance": [
+    {
+      "viewport": "1440x900",
+      "cpuThrottle": 1,
+      "lcpMs": 276,
+      "clsAtLoad": 0,
+      "clsAfterFullScroll": 0,
+      "totalBlockingMsAtLoad": 0,
+      "longTasksDuringWholeVisit": 0,
+      "transferKBAtLoad": {
+        "script": 206,
+        "image": 110,
+        "font": 140,
+        "document": 22,
+        "stylesheet": 11,
+        "other": 28
+      },
+      "transferKBAfterFullScroll": {
+        "script": 206,
+        "image": 205,
+        "font": 140,
+        "document": 22,
+        "stylesheet": 11,
+        "other": 28
+      },
+      "jsHeapMB": 7,
+      "domNodes": 1956,
+      "introduction": {
+        "frames": 1576,
+        "averageFps": 179.1,
+        "p95FrameMs": 5.7,
+        "p99FrameMs": 5.8,
+        "worstFrameMs": 33.4,
+        "framesOver25ms": 1
+      },
+      "scrolling": {
+        "frames": 1885,
+        "averageFps": 154.6,
+        "p95FrameMs": 11.1,
+        "p99FrameMs": 11.3,
+        "worstFrameMs": 66.5,
+        "framesOver25ms": 5
+      }
+    },
+    {
+      "viewport": "1280x720",
+      "cpuThrottle": 1,
+      "lcpMs": 128,
+      "clsAtLoad": 0,
+      "clsAfterFullScroll": 0.0001,
+      "totalBlockingMsAtLoad": 0,
+      "longTasksDuringWholeVisit": 0,
+      "transferKBAtLoad": {
+        "script": 206,
+        "image": 110,
+        "font": 140,
+        "document": 22,
+        "stylesheet": 11,
+        "other": 28
+      },
+      "transferKBAfterFullScroll": {
+        "script": 206,
+        "image": 205,
+        "font": 140,
+        "document": 22,
+        "stylesheet": 11,
+        "other": 28
+      },
+      "jsHeapMB": 7,
+      "domNodes": 1956,
+      "introduction": {
+        "frames": 1582,
+        "averageFps": 179.8,
+        "p95FrameMs": 5.7,
+        "p99FrameMs": 5.8,
+        "worstFrameMs": 16.8,
+        "framesOver25ms": 0
+      },
+      "scrolling": {
+        "frames": 2083,
+        "averageFps": 170.9,
+        "p95FrameMs": 10.9,
+        "p99FrameMs": 11.2,
+        "worstFrameMs": 16.6,
+        "framesOver25ms": 0
+      }
+    },
+    {
+      "viewport": "390x844",
+      "cpuThrottle": 4,
+      "lcpMs": 552,
+      "clsAtLoad": 0.0001,
+      "clsAfterFullScroll": 0.0003,
+      "totalBlockingMsAtLoad": 190,
+      "longTasksDuringWholeVisit": 4,
+      "transferKBAtLoad": {
+        "script": 206,
+        "image": 54,
+        "font": 140,
+        "document": 22,
+        "stylesheet": 11,
+        "other": 17
+      },
+      "transferKBAfterFullScroll": {
+        "script": 206,
+        "image": 165,
+        "font": 140,
+        "document": 22,
+        "stylesheet": 11,
+        "other": 25
+      },
+      "jsHeapMB": 6,
+      "domNodes": 1629,
+      "introduction": {
+        "frames": 1451,
+        "averageFps": 164.9,
+        "p95FrameMs": 11.1,
+        "p99FrameMs": 11.3,
+        "worstFrameMs": 77.8,
+        "framesOver25ms": 1
+      },
+      "scrolling": {
+        "frames": 1638,
+        "averageFps": 120.1,
+        "p95FrameMs": 16.7,
+        "p99FrameMs": 22.1,
+        "worstFrameMs": 27.8,
+        "framesOver25ms": 4
+      }
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

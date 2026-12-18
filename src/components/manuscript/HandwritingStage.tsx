@@ -1,17 +1,21 @@
 "use client";
 
 /*
- * The handwriting engine: strokes, bottle, pen and cap on one stage. A paused GSAP tween is
- * the only clock, and every frame is derived from its progress. Nothing here sets React
- * state while animating.
+ * The handwriting stage: strokes, bottle, pen and cap on one stage.
+ *
+ * What the reader sees before anything has loaded is drawn by the server: the capped pen and
+ * the bottle, placed with container units so that they sit where the animation begins at any
+ * size. The engine (GSAP, the glyph data, the timeline) is a separate module, imported after
+ * the page is up; it takes over these same elements. Nothing here sets React state while
+ * animating.
  */
-import { useImperativeHandle, useLayoutEffect, useMemo, useRef } from "react";
-import gsap from "gsap";
+import { useId, useImperativeHandle, useEffect, useRef, type CSSProperties } from "react";
 import { phrases, type Pace, type StageLayout } from "@/config/handwriting";
 import { stationery, type Point } from "@/config/stationery";
-import { composeStrokes } from "@/lib/handwriting/compose";
-import { buildTimeline, measure, strokeCharacter, type Frame, type Path } from "@/lib/handwriting/timeline";
-import { anchors, CalibratedCap, CalibratedPen, placeAt } from "./CalibratedPen";
+import { measure, type Frame } from "@/lib/handwriting/timeline";
+import { startPose, type Placement } from "@/lib/handwriting/pose";
+import { anchors, CalibratedCap, CalibratedPen } from "./CalibratedPen";
+import type { Controls, EngineRefs } from "./engine";
 
 export interface StageHandle {
   play: () => void;
@@ -41,29 +45,16 @@ interface Props {
   ref?: React.Ref<StageHandle>;
   layout: StageLayout;
   pace: Pace;
-  /** Reduced motion: show the finished writing and do not move. */
+  /** Reduced motion, or already seen: show the finished writing and do not move. */
   still?: boolean;
+  /** Whether the engine runs here. A stage that is not shown stays as the server drew it. */
+  active?: boolean;
+  /** Where the sequence is. Pass one ref to two stages to carry on across a change of shape. */
+  progress?: { current: number };
   showAnchor?: boolean;
   showPaths?: boolean;
   onProgress?: (progress: number) => void;
   onPlayingChange?: (playing: boolean) => void;
-}
-
-/** A broad nib, faked with two faint offset copies: width then varies with direction. */
-const NIB_EDGE = [-0.22, 0, 0.22];
-/** Ink is laid in pieces about this long, each with its own width. Stage units. */
-const PIECE = 22;
-
-const SVG_NS = "http://www.w3.org/2000/svg";
-
-/** One short piece of a stroke, drawn as a dash of a copy of the whole path. */
-interface Piece {
-  from: number;
-  to: number;
-  element: SVGPathElement;
-  /** Whether the centre copy (the one the nib is measured against). */
-  centre: boolean;
-  shown: number;
 }
 
 const { bottle } = stationery;
@@ -73,13 +64,16 @@ export function HandwritingStage({
   layout,
   pace,
   still = false,
+  active = true,
+  progress: sharedProgress,
   showAnchor = false,
   showPaths = false,
   onProgress,
   onPlayingChange,
 }: Props) {
-  const strokes = useMemo(() => composeStrokes(layout.lines), [layout]);
-  const sizes = useMemo(() => measure(layout), [layout]);
+  const sizes = measure(layout);
+  const pose = startPose(layout);
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -93,263 +87,149 @@ export function HandwritingStage({
   const ripple = useRef<SVGEllipseElement>(null);
   const restShadow = useRef<SVGEllipseElement>(null);
 
-  const progress = useRef(0);
-  const controls = useRef<Omit<StageHandle, "inspect" | "duration"> & { duration: number; frame: () => Frame }>(
-    null,
-  );
+  const ownProgress = useRef(0);
+  const progress = sharedProgress ?? ownProgress;
+  const controls = useRef<Controls | null>(null);
+  const readInk = useRef<typeof import("./engine").readInk | null>(null);
+  // What was asked of the stage before the engine was there: done as soon as it is.
+  const waiting = useRef<Array<(controls: Controls) => void>>([]);
 
-  // A plain effect rather than useGSAP: reverting a tween would rewind it, and so lose the
-  // reader's place whenever the layout changes. Killing it leaves the progress alone.
-  useLayoutEffect(
-    () => {
-      const box = root.current!;
-      const element = stage.current!;
-      const groups = Array.from(svg.current!.querySelectorAll<SVGGElement>("[data-stroke]"));
-      const centres = groups.map((group) => group.querySelector<SVGPathElement>("[data-centre]")!);
-      const paths: Path[] = centres.map((path) => {
-        const length = path.getTotalLength();
-        return { length, pointAt: (distance) => path.getPointAtLength(distance) };
+  // Keep the latest callbacks without restarting the engine whenever a parent re-renders.
+  const callbacks = useRef({ onProgress, onPlayingChange });
+  useEffect(() => {
+    callbacks.current = { onProgress, onPlayingChange };
+  });
+
+  useEffect(() => {
+    if (!active) return;
+    const box = root.current!;
+    // A different layout means a differently shaped stage: stay hidden until it is sized.
+    if (box.dataset.layout && box.dataset.layout !== layout.id) delete box.dataset.ready;
+    box.dataset.layout = layout.id;
+
+    let cancelled = false;
+    let destroy: (() => void) | undefined;
+    import("./engine").then((engine) => {
+      if (cancelled) return;
+      const started = engine.startEngine({
+        layout,
+        pace,
+        still,
+        showPaths,
+        refs: {
+          root: box,
+          stage: stage.current!,
+          svg: svg.current!,
+          pen: pen.current!,
+          barrel: barrel.current!,
+          shadow: shadow.current!,
+          cap: cap.current!,
+          front: front.current!,
+          ripple: ripple.current!,
+          restShadow: restShadow.current!,
+        } satisfies EngineRefs,
+        progress,
+        onProgress: (value) => callbacks.current.onProgress?.(value),
+        onPlayingChange: (playing) => callbacks.current.onPlayingChange?.(playing),
       });
+      readInk.current = engine.readInk;
+      controls.current = started.controls;
+      destroy = started.destroy;
+      const queued = waiting.current;
+      waiting.current = [];
+      queued.forEach((run) => run(started.controls));
+    });
+    return () => {
+      cancelled = true;
+      destroy?.();
+      controls.current = null;
+    };
+  }, [active, layout, pace, still, showPaths, progress]);
 
-      // Each stroke is laid as many short pieces, thicker where the pen moves slowly.
-      const pieces: Piece[][] = groups.map((group, i) => {
-        const { length } = paths[i]!;
-        const count = Math.max(2, Math.round(length / PIECE));
-        const { widthAt } = strokeCharacter(i);
-        const made: Piece[] = [];
-        for (let n = 0; n < count; n++) {
-          const from = (length * n) / count;
-          const to = (length * (n + 1)) / count;
-          const base = strokes[i]!.width * widthAt((n + 0.5) / count);
-          for (const edge of NIB_EDGE) {
-            // The copies of one edge share a group, which carries the offset and the opacity:
-            // a faint copy drawn in overlapping pieces would be darker where they meet.
-            const host = group.querySelector(`[data-pieces="${edge}"]`)!;
-            const element = document.createElementNS(SVG_NS, "path");
-            element.setAttribute("d", strokes[i]!.d);
-            element.setAttribute("class", "ink-stroke");
-            element.setAttribute("stroke-width", `${base}`);
-            element.style.visibility = "hidden";
-            host.appendChild(element);
-            made.push({ from, to, element, centre: edge === 0, shown: 0 });
-          }
-        }
-        return made;
-      });
-
-      const timeline = buildTimeline(layout, strokes, paths, pace);
-      const clock = { time: 0 };
-      let scale = 1; // CSS pixels per stage unit
-      let frame = timeline.frameAt(0);
-      const written: number[] = [];
-
-      const draw = () => {
-        frame = timeline.frameAt(still ? timeline.duration : clock.time);
-
-        frame.drawn.forEach((drawn, i) => {
-          if (written[i] === drawn) return;
-          written[i] = drawn;
-          const gap = paths[i]!.length + 50;
-          for (const piece of pieces[i]!) {
-            const shown = Math.min(piece.to, Math.max(drawn, piece.from)) - piece.from;
-            if (shown === piece.shown) continue;
-            piece.shown = shown;
-            const { style } = piece.element;
-            // A piece with nothing in it is hidden: a round cap would still leave a dot.
-            style.visibility = shown > 0 ? "visible" : "hidden";
-            style.strokeDasharray = `${shown} ${gap}`;
-            style.strokeDashoffset = `${-piece.from}`;
-          }
-        });
-
-        const px = (p: Point) => ({ x: p.x * scale, y: p.y * scale });
-        const assetScale = sizes.penScale * scale;
-        placeAt(pen.current!, "pen", px(frame.nib), frame.angle, assetScale);
-        placeAt(barrel.current!, "pen", px(frame.nib), frame.angle, assetScale);
-        barrel.current!.style.visibility = frame.cap.onPen ? "visible" : "hidden";
-        placeAt(cap.current!, "cap", px(frame.cap), frame.cap.angle, assetScale);
-
-        // The shadow meets the nib when it touches the paper, and drifts away as it lifts.
-        // While writing it hugs the pen: faint, soft and almost under it.
-        const under = { x: frame.nib.x + 1 + frame.lift * 0.5, y: frame.nib.y + 1.2 + frame.lift };
-        placeAt(shadow.current!, "pen", px(under), frame.angle + 6 + frame.lift * 0.15, assetScale);
-        shadow.current!.style.opacity = `${Math.max(0.045, 0.1 - frame.lift / 500)}`;
-
-        // The shadow where the cap stands appears only as the cap arrives there.
-        const away = Math.hypot(frame.cap.x - layout.cap.x, frame.cap.y - layout.cap.y);
-        restShadow.current!.style.opacity = frame.cap.onPen ? "0" : `${Math.max(0, 1 - away / 120)}`;
-
-        front.current!.style.visibility = frame.inBottle ? "visible" : "hidden";
-        const surface = sizes.bottleOrigin.y + bottle.ink.y * sizes.bottleScale;
-        const wet = frame.inBottle ? Math.max(0, frame.nib.y - surface) : 0;
-        ripple.current!.style.opacity = `${Math.min(0.7, wet / 20)}`;
-        // The ellipse lives in bottle pixels, so convert the depth back.
-        ripple.current!.setAttribute("rx", `${55 + (wet / sizes.bottleScale) * 0.4}`);
-      };
-
-      const report = () => {
-        progress.current = tween.progress();
-        draw();
-        onProgress?.(progress.current);
-      };
-      const tween = gsap.to(clock, {
-        time: timeline.duration,
-        duration: timeline.duration,
-        ease: "none",
-        paused: true,
-        onUpdate: report,
-        onComplete: () => onPlayingChange?.(false),
-        onReverseComplete: () => onPlayingChange?.(false),
-      });
-      // A resize or a change of layout rebuilds the tween: carry on from the same place.
-      tween.progress(progress.current);
-
-      const resize = new ResizeObserver(() => {
-        scale = Math.min(box.clientWidth / layout.width, box.clientHeight / layout.height);
-        element.style.width = `${layout.width * scale}px`;
-        element.style.height = `${layout.height * scale}px`;
-        draw();
-        box.dataset.ready = "true";
-      });
-      resize.observe(box);
-
-      const start = (direction: "play" | "reverse") => {
-        if (still) return;
-        if (direction === "play" && tween.progress() === 1) tween.progress(0);
-        if (direction === "reverse" && tween.progress() === 0) tween.progress(1);
-        tween[direction]();
-        onPlayingChange?.(true);
-      };
-      const pause = () => {
-        tween.pause();
-        onPlayingChange?.(false);
-      };
-
-      controls.current = {
-        duration: timeline.duration,
-        frame: () => frame,
-        play: () => start("play"),
-        reverse: () => start("reverse"),
-        pause,
-        restart: () => {
-          tween.progress(0);
-          start("play");
-        },
-        seek: (value) => {
-          pause();
-          tween.progress(value);
-        },
-        setSpeed: (speed) => tween.timeScale(speed),
-      };
-      report();
-
-      return () => {
-        resize.disconnect();
-        tween.kill();
-        pieces.flat().forEach((piece) => piece.element.remove());
-        controls.current = null;
-        onPlayingChange?.(false);
-      };
-    },
-    [layout, pace, still, strokes, sizes, onProgress, onPlayingChange],
-  );
+  // A request made before the engine has loaded waits for it, in order.
+  const ask = (run: (controls: Controls) => void) => {
+    if (controls.current) run(controls.current);
+    else waiting.current.push(run);
+  };
 
   useImperativeHandle(
     ref,
     () => ({
-      play: () => controls.current?.play(),
-      reverse: () => controls.current?.reverse(),
-      pause: () => controls.current?.pause(),
-      restart: () => controls.current?.restart(),
-      seek: (value) => controls.current?.seek(value),
-      setSpeed: (speed) => controls.current?.setSpeed(speed),
+      play: () => ask((c) => c.play()),
+      reverse: () => ask((c) => c.reverse()),
+      pause: () => ask((c) => c.pause()),
+      restart: () => ask((c) => c.restart()),
+      seek: (value) => ask((c) => c.seek(value)),
+      setSpeed: (speed) => ask((c) => c.setSpeed(speed)),
       duration: () => controls.current?.duration ?? 0,
       inspect: () => {
         const frame = controls.current!.frame();
         const origin = stage.current!.getBoundingClientRect();
         const anchor = nibAnchor.current!.getBoundingClientRect();
         const nib = { x: anchor.x - origin.x, y: anchor.y - origin.y };
-        const groups = svg.current!.querySelectorAll<SVGGElement>("[data-stroke]");
-
-        // Read back from the rendered pieces, not from the animation's own numbers.
-        let ink = 0;
-        let error: number | null = null;
-        groups.forEach((group, i) => {
-          let end = 0;
-          group.querySelectorAll<SVGPathElement>('[data-pieces="0"] > path').forEach((piece) => {
-            if (piece.style.visibility === "hidden") return;
-            const shown = parseFloat(piece.style.strokeDasharray);
-            const from = -parseFloat(piece.style.strokeDashoffset);
-            end = Math.max(end, from + shown);
-          });
-          ink += end;
-          if (frame.phase === "write" && frame.stroke === i && end > 0) {
-            const centre = group.querySelector<SVGPathElement>("[data-centre]")!;
-            const tip = centre.getPointAtLength(end).matrixTransform(centre.getScreenCTM()!);
-            error = Math.hypot(tip.x - anchor.x, tip.y - anchor.y);
-          }
-        });
+        const { ink, error } = readInk.current!(svg.current!, frame, anchor);
         return { progress: progress.current, phase: frame.phase, stroke: frame.stroke, nib, error, ink };
       },
     }),
-    [],
+    [progress],
   );
 
   const { mouth } = bottle;
   const view = `0 0 ${layout.width} ${layout.height}`;
   const bottleImage = (
-    <image href={bottle.src} width={bottle.width} height={bottle.height} />
+    /* Shown at about a hundred pixels: served resized, not as the 1200 px original. */
+    <image href={`/_next/image?url=${encodeURIComponent(bottle.src)}&w=384&q=92`} width={bottle.width} height={bottle.height} />
   );
   const bottleTransform = `translate(${sizes.bottleOrigin.x} ${sizes.bottleOrigin.y}) scale(${sizes.bottleScale})`;
   const capShadow = stationery.cap.rim.width * sizes.penScale;
+  const shadowId = `contact-shadow-${uid}`;
+  const frontId = `bottle-front-${uid}`;
+
+  /** One stage unit, as a share of the stage's width (the stage is a size container). */
+  const unit = (value: number) => `${((value / layout.width) * 100).toFixed(4)}cqw`;
+  const place = (at: Placement): CSSProperties => ({
+    width: unit(at.width),
+    height: unit(at.height),
+    transform: `translate3d(${unit(at.x)}, ${unit(at.y)}, 0) rotate(${at.angle}deg)`,
+  });
 
   return (
-    <div ref={root} className="group relative flex h-full w-full items-center justify-center">
-      {/* Read by screen readers, and shown as it is if the animation cannot start. */}
-      <div className="absolute text-center font-serif text-4xl text-ink group-data-ready:sr-only">
+    <div
+      ref={root}
+      data-stage
+      data-layout={layout.id}
+      className="group relative flex h-full w-full items-center justify-center"
+    >
+      {/* Read by screen readers; shown as it is when there is no script (see the page's noscript style). */}
+      <div className="hero-fallback sr-only text-center font-serif text-4xl text-ink">
         {phrases.map((phrase) => (
           <p key={phrase}>{phrase}</p>
         ))}
       </div>
 
-      <div ref={stage} className="invisible relative shrink-0 group-data-ready:visible">
+      <div
+        ref={stage}
+        className="relative shrink-0"
+        style={{ width: "100%", aspectRatio: `${layout.width} / ${layout.height}`, containerType: "inline-size" }}
+      >
         <svg ref={svg} viewBox={view} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
           <defs>
-            <radialGradient id="contact-shadow">
+            <radialGradient id={shadowId}>
               <stop offset="0%" stopColor="#3c301c" stopOpacity="0.45" />
               <stop offset="100%" stopColor="#3c301c" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <ellipse cx={layout.bottle.x} cy={layout.bottle.y - 2} rx={560 * sizes.bottleScale} ry={60 * sizes.bottleScale} fill="url(#contact-shadow)" />
-          <ellipse ref={restShadow} cx={layout.cap.x} cy={layout.cap.y - 2} rx={capShadow} ry={capShadow * 0.18} fill="url(#contact-shadow)" />
+          <ellipse cx={layout.bottle.x} cy={layout.bottle.y - 2} rx={560 * sizes.bottleScale} ry={60 * sizes.bottleScale} fill={`url(#${shadowId})`} />
+          <ellipse ref={restShadow} cx={layout.cap.x} cy={layout.cap.y - 2} rx={capShadow} ry={capShadow * 0.18} fill={`url(#${shadowId})`} opacity={0} />
           <g transform={bottleTransform}>
             {bottleImage}
             <ellipse ref={ripple} cx={bottle.ink.x + 20} cy={bottle.ink.y + 26} rx={40} ry={11} fill="none" stroke="#8f9be0" strokeWidth={4} opacity={0} />
           </g>
-
-          {showPaths &&
-            strokes.map((stroke) => (
-              <path key={stroke.id} d={stroke.d} fill="none" stroke="#d6006c" strokeWidth={1} strokeDasharray="4 4" />
-            ))}
-
-          {strokes.map((stroke) => (
-            <g key={`${layout.id}-${stroke.id}`} data-stroke>
-              {/* Measured, never drawn; the ink pieces are added to the empty group beside it. */}
-              <path d={stroke.d} data-centre fill="none" stroke="none" />
-              {NIB_EDGE.map((edge) => (
-                <g
-                  key={edge}
-                  data-pieces={edge}
-                  opacity={edge ? 0.55 : 1}
-                  transform={edge ? `translate(${edge * stroke.width} ${-edge * stroke.width})` : undefined}
-                />
-              ))}
-            </g>
-          ))}
+          {/* The strokes are added here by the engine. */}
         </svg>
 
-        <CalibratedPen ref={shadow} style={{ filter: "brightness(0) blur(7px)" }} />
-        <CalibratedPen ref={pen}>
+        <CalibratedPen ref={shadow} style={{ filter: "brightness(0) blur(7px)", opacity: 0.1, ...place(pose.shadow) }} />
+        <CalibratedPen ref={pen} style={place(pose.pen)}>
           <span
             ref={nibAnchor}
             data-nib-anchor
@@ -361,24 +241,25 @@ export function HandwritingStage({
             )}
           </span>
         </CalibratedPen>
-        <CalibratedCap ref={cap} />
+        <CalibratedCap ref={cap} style={place(pose.cap)} />
         {/* The barrel again, over the cap, so that it comes out of the cap's opening. */}
         <CalibratedPen
           ref={barrel}
           style={{
             clipPath: `inset(0 0 ${100 - ((stationery.pen.capSeat.y + stationery.cap.openingDepth) / stationery.pen.height) * 100}% 0)`,
+            ...place(pose.pen),
           }}
         />
 
         {/* The front of the bottle, over the nib while it is dipped. */}
         <svg ref={front} viewBox={view} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" style={{ visibility: "hidden" }}>
           <g transform={bottleTransform}>
-            <clipPath id="bottle-front">
+            <clipPath id={frontId}>
               <path
                 d={`M0,${mouth.y} H${mouth.x - mouth.width / 2} A${mouth.width / 2},75 0 0 0 ${mouth.x + mouth.width / 2},${mouth.y} H${bottle.width} V${bottle.height} H0 Z`}
               />
             </clipPath>
-            <g clipPath="url(#bottle-front)">{bottleImage}</g>
+            <g clipPath={`url(#${frontId})`}>{bottleImage}</g>
           </g>
         </svg>
       </div>

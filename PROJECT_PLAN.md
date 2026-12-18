@@ -98,13 +98,19 @@ are no jumps or stray lines; it works at 360, 390, 768, 1280 and 1440 px; it pla
 60 fps on a capable desktop; text is available without animation; and the route does not
 exist for visitors in production.
 
-### Phase 3: Editorial design and static home page
+### Phase 3, 3.1 and 3.2: Homepage (technically complete; awaiting final visual approval)
 
+The full homepage at `/` with seven chapters, the hero using the Phase 2 engine, a continuous ink thread, a hand-drawn filmstrip and a wax-seal ending. Phase 3.1 art direction (sticky header, film-stock chapter II, print portrait, richer chapters III to VI, a resting pen) is done. Results in [PHASE_3_REPORT.md](PHASE_3_REPORT.md) (Lighthouse then: desktop 91, mobile 59).
+
+Phase 3.2 (performance engineering and stabilisation) is accepted with documented mobile performance limitations (see Technical debt below). It is done: the hero's starting pose is drawn by the server and the engine loads after the page is up, small scroll motions are CSS, GSAP is lazy, chapters are rendered lazily (`content-visibility`), ink pieces are cheaper to paint, the favicon 404 is fixed, `/calibration` is development-only, the portfolio PDF is 2.6 MB (original kept in `originals/`, git-ignored), and Skip intro no longer appears without JavaScript. Final Lighthouse medians of five runs, standard settings: **desktop 100, mobile 75** (accessibility, best practices and SEO 100 in every run; LCP 1.3 s; CLS 0). **Unmet:** mobile performance 90+ and mobile TBT ≤ 200 ms as medians (four of five final runs were slow, one scored 100; the page's largest main-thread tasks sit near the line that Lighthouse's 4× simulation counts as blocking). Full account in [PHASE_3_2_REPORT.md](PHASE_3_2_REPORT.md). Inner pages are not built.
+
+Original scope: 
 Type scale, header and footer, mobile navigation, and the home page as a still composition
 with room reserved for ink.
 
 Accepted when: the home page reads well with JavaScript disabled, contains only approved
 copy, and scores at least 90 for performance and accessibility in Lighthouse on mobile.
+(Status: accessibility yes; mobile performance 75 median, which is recorded as technical debt and retained as a target for Phase 8.)
 
 ### Phase 4: Content and inner pages
 
@@ -148,6 +154,13 @@ budget on desktop, tablet and mobile.
 Accepted when: Core Web Vitals are in the "good" range in lab testing and no serious
 accessibility issues remain.
 
+**Final QA checklist (carried forward, none of it done yet)**
+- [ ] Mobile Lighthouse performance 90 or more, and mobile TBT 200 ms or less, as the median of at least five standard runs (the original target is retained; see Technical debt).
+- [ ] Real-device testing: at least one recent iPhone and one mid-range Android phone (intro animation frame rate, scrolling, the ink thread, the filmstrip, touch targets, `content-visibility` behaviour).
+- [ ] Cross-browser testing: Safari (iOS and macOS), Firefox, Chrome and Edge. Includes `content-visibility`, container-query units in the hero, CSS scroll motions and their no-script fallbacks.
+- [ ] Ink-thread consistency verification: the thread is the same at a given scroll position going down and going up (Phase 3.2 allows 20 px of its 13,000 px; confirm or tighten), survives resizing, font loading and orientation change, and matches the filmstrip's tip.
+- [ ] Re-run `scripts/check-hydration.mjs`, `verify-home.mjs`, `verify-ssr-pose.mjs` and `verify-manuscript-lab.mjs`.
+
 ### Phase 9: Launch
 
 Final content and licence check, then deployment to Vercel after explicit approval.
@@ -169,6 +182,16 @@ Final content and licence check, then deployment to Vercel after explicit approv
 | Vercel Hobby is non-commercial | A site soliciting paid work may not qualify | Confirm the site's purpose before Phase 9 |
 | Hobby bandwidth limits | Self-hosted video would exhaust them | Embed video from YouTube or Vimeo |
 | Lucide no longer ships brand logos | No ready-made social icons | Use text links or locally stored official marks |
+
+## Technical debt
+
+| Item | State | Owner phase |
+| ---- | ----- | ----------- |
+| Mobile Lighthouse performance 75 (median of 5; target 90+) | Open. Desktop is 100. Details in [PHASE_3_2_REPORT.md](PHASE_3_2_REPORT.md) | Phase 8 |
+| Mobile total blocking time 1,228 ms (median; target 200 ms or less) | Open. Largest remaining costs: first style, layout and text-shaping task; React start-up (about 206 KB JavaScript); intro frame cost on weak hardware | Phase 8 |
+| Mobile scores were bimodal (100 in fast runs, 70 to 88 in slow ones) | Unexplained; suspected host variance. Re-measure on other machines and a real device | Phase 8 |
+
+Performance optimisation is paused until Phase 8; the Phase 3.2 implementation is retained as it is.
 
 ## Outstanding items
 

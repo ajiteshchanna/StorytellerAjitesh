@@ -50,7 +50,7 @@ export const layouts: Record<StageLayout["id"], StageLayout> = {
     bottle: { x: 1050, y: 770 },
     cap: { x: 890, y: 772 },
     start: { x: 890, y: 340, angle: 40 },
-    end: { x: 975, y: 430, angle: 22 },
+    end: { x: 760, y: 215, angle: 74 },
   },
   portrait: {
     id: "portrait",
@@ -65,6 +65,6 @@ export const layouts: Record<StageLayout["id"], StageLayout> = {
     bottle: { x: 480, y: 890 },
     cap: { x: 340, y: 890 },
     start: { x: 455, y: 390, angle: 24 },
-    end: { x: 500, y: 330, angle: 12 },
+    end: { x: 300, y: 235, angle: 78 },
   },
 };

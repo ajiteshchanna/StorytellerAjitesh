@@ -11,11 +11,22 @@ const browser = await chromium.launch({ channel: "msedge" });
 const args = await browser.version();
 console.log("browser", args);
 
-for (const path of pages) {
+// The home page is also loaded as a phone, as a returning visitor, and with reduced motion: each
+// takes a different path through the hero.
+const variants = [
+  { name: "desktop", options: {} },
+  { name: "phone 390", options: { viewport: { width: 390, height: 844 }, isMobile: true } },
+  { name: "returning visitor", options: {}, seen: true },
+  { name: "reduced motion", options: { reducedMotion: "reduce" } },
+];
+
+for (const { name, options, seen } of variants)
+for (const path of name === "desktop" ? pages : ["/"]) {
   const raw = await (await fetch(origin + path)).text();
   const sent = (tag) => (raw.match(new RegExp(`<${tag}\\b([^>]*)>`))?.[1] ?? "").match(/[\w-]+(?==)/g) ?? [];
-  const context = await browser.newContext();
+  const context = await browser.newContext(options);
   const page = await context.newPage();
+  if (seen) await page.addInitScript(() => sessionStorage.setItem("ac-intro-seen", "1"));
   const messages = [];
   page.on("console", (m) => ["error", "warning"].includes(m.type()) && messages.push(m.text().slice(0, 240)));
   page.on("pageerror", (e) => messages.push(e.message.slice(0, 240)));
@@ -26,12 +37,12 @@ for (const path of pages) {
     body: [...document.body.attributes].map((a) => a.name),
   }));
   const extra = (tag) => live[tag].filter((name) => !sent(tag).includes(name));
-  console.log(path, {
+  console.log(name.padEnd(18), path, {
     addedToHtml: extra("html"),
     addedToBody: extra("body"),
     webcrx: live.html.concat(live.body).filter((n) => n.includes("webcrx")),
     hydrationMessages: messages.filter((m) => /hydrat|did not match|webcrx/i.test(m)),
-    otherMessages: messages.filter((m) => !/hydrat|did not match|webcrx|favicon|404/i.test(m)),
+    otherMessages: messages.filter((m) => !/hydrat|did not match|webcrx/i.test(m)),
   });
   await context.close();
 }
